@@ -6,6 +6,7 @@
     <button id="styleBtn" title="外观 V" aria-label="外观"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c3 0 1-2.7 1-4.2S14.5 14 16 14h2c5 0 3-11-6-11Z"/><path stroke-width="3.2" d="M7 12h.01M10 7.5h.01M15 8h.01"/></svg><span>外观</span></button>
     <button id="zoom" aria-label="放大屏幕" title="放大屏幕 G" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M8 12h8m-4-4v8"/></svg></button>
       <button id="sound" title="开关按键音 M" aria-label="按键音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+    <slot name="actions"></slot>
     <button id="help" title="操作说明 H" aria-label="操作说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.82q-1 .4-1 2.18m0 3h.01"/></svg></button>
     <button id="full" title="全屏 F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
   </nav>
@@ -155,7 +156,7 @@
     <div class="model"><slot name="model">GAME BOY <b>ADVANCE</b></slot></div>
   </div>
   <div class="miniKeys">
-    <button data-key="start">START</button><button data-key="select">SELECT</button>
+    <button data-key="start"><slot name="mini-start">START</slot></button><button data-key="select"><slot name="mini-select">SELECT</slot></button>
     <button id="shrink">返回掌机</button>
   </div>
   <div id="pad" aria-label="方向键">
@@ -215,14 +216,14 @@
   <label class="glass">外壳磨砂度<input id="frost" type="range" min="0" max="100" step="1"><output for="frost" id="frostPercent"></output></label>
   <div class="setting"><span>屏幕显示</span><div class="switches"><button data-display="lcd">复古 LCD</button><button data-display="hd">高清</button></div></div>
   <label class="setting">动态特效 <input type="checkbox" id="motion"></label>
-  <label class="glass">按键音量<input id="volume" type="range" min="0" max="100"><output for="volume" id="vol"></output></label>
+  <label class="glass key-volume">按键音量<input id="volume" type="range" min="0" max="100"><output for="volume" id="vol"></output></label>
   <slot name="settings"></slot>
   <div class="dialogActions"><button id="reset">恢复默认</button><button id="done">完成</button></div>
 </dialog>
 <dialog id="guide">
   <button id="close" aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <h2>掌机操作</h2>
-  <dl>
+  <slot name="keymap"><dl>
     <dt>方向键 / WASD</dt><dd>十字键</dd>
     <dt>Z / Enter</dt><dd>A 键</dd>
     <dt>X / Esc</dt><dd>B 键</dd>
@@ -230,7 +231,8 @@
     <dt>Q / E</dt><dd>L / R 肩键</dd>
     <dt>V / M</dt><dd>外观 / 按键音</dd>
     <dt>G / F</dt><dd>屏幕缩放 / 全屏</dd>
-  </dl>
+  </dl></slot>
   <slot name="help"><p>十字键支持滑动换向。触屏上可以同时按住方向键和动作键。</p></slot>
 </dialog>
+<slot name="overlays"></slot>
 </div>

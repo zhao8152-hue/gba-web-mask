@@ -55,6 +55,10 @@
 
 显示内容优先使用 `slot="screen"`，其次使用未命名的子元素，最后使用内置画布。每次只提供一个画面根元素。页眉可使用 `brand`、`tools`，页脚使用 `hints`，机身铭牌使用 `badge`、`model`。通过 `settings` 添加游戏选项，使用 `help` 自定义操作说明。工具栏以外的选项由游戏自己读写。
 
+需要更多界面时，可把按钮放入 `actions`，将对话框放入 `overlays`，全屏下也能打开。使用 `keymap` 替换帮助中的按键表，`mini-start` 和 `mini-select` 可调整触屏放大模式下的按钮文字。紧凑布局下，宿主设置 `--gba-brand-display: none` 可为工具栏让出空间。
+
+有独立混音器的游戏可设置 `external-audio` 属性，关闭组件内置的点击音和音量条。通过 `gba-settings` 读取 `muted`，调用 `configure({muted: true})` 同步静音状态。游戏的音量数据由游戏保存。
+
 ## 操作与事件
 
 | 键盘 | 输入值或功能 |

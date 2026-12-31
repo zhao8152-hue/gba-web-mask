@@ -132,7 +132,7 @@ class GbaMask extends HTMLElement {
   #emit(name,detail){
     this.dispatchEvent(new CustomEvent('gba-'+name,{detail,bubbles:true,composed:true}));
   }
-  #click(){if(!this.#prefs.muted)this.#audio.play(this.#prefs.volume);}
+  #click(){if(!this.hasAttribute('external-audio')&&!this.#prefs.muted)this.#audio.play(this.#prefs.volume);}
 
   configure(changes){
     this.#prefs=clean(changes,this.#prefs);
@@ -158,7 +158,11 @@ class GbaMask extends HTMLElement {
       this.#get(out).textContent=s[id]+'%';
     }
     this.#get('motion').checked=s.motion;
-    this.#get('sound').setAttribute('aria-pressed',!s.muted);
+    const sound=this.#get('sound');
+    sound.setAttribute('aria-pressed',!s.muted);
+    const label=this.hasAttribute('external-audio')?'声音':'按键音';
+    sound.setAttribute('aria-label',label);
+    sound.title=(s.muted?'打开':'关闭')+label+' M';
     if(s.muted||!s.volume)this.#audio.mute();
   }
 

@@ -1,0 +1,236 @@
+<div class="stage">
+<header>
+  <slot name="brand"><div class="brand"><svg viewBox="0 0 18 14" fill="currentColor" aria-hidden="true"><path d="M2 0h10v2h2v4h-4V4H4v2h4v2h6V6h2V4h2v6h-2v2h-2v2H2v-2H0v-2h10V9H2V8H0V2h2z"/><path fill="#fff" d="M10 2h2v2h-2z"/></svg>POCKET <strong>ARCADE</strong></div></slot>
+  <slot name="tools"></slot>
+  <nav>
+    <button id="styleBtn" title="外观 V" aria-label="外观"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c3 0 1-2.7 1-4.2S14.5 14 16 14h2c5 0 3-11-6-11Z"/><path stroke-width="3.2" d="M7 12h.01M10 7.5h.01M15 8h.01"/></svg><span>外观</span></button>
+    <button id="zoom" aria-label="放大屏幕" title="放大屏幕 G" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M8 12h8m-4-4v8"/></svg></button>
+      <button id="sound" title="开关按键音 M" aria-label="按键音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+    <button id="help" title="操作说明 H" aria-label="操作说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.82q-1 .4-1 2.18m0 3h.01"/></svg></button>
+    <button id="full" title="全屏 F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </nav>
+</header>
+<main>
+<div class="console" part="shell">
+  <button data-key="l" class="shoulder left" aria-label="L" title="L · Q">
+    <svg viewBox="0 0 212 84" aria-hidden="true">
+      <defs>
+        <linearGradient id="capL" x1="0" y1=".14" x2=".08" y2=".86">
+          <stop stop-color="#ddddea"/><stop offset=".29" stop-color="#fff"/><stop offset=".66" stop-color="#b7b8cd"/><stop offset="1" stop-color="#81849f"/>
+        </linearGradient>
+      </defs>
+      <g class="rocker">
+        <path d="M5 77Q2 39 37 28Q95 9 174 3Q196 1 206 27L206 37 8 82Z" fill="url(#capL)" stroke="#5c5c74" stroke-width="2"/>
+        <path d="M10 61Q12 39 40 30Q105 11 175 6Q194 5 199 23" stroke="#fff" stroke-width="3" fill="none" opacity=".86"/>
+        <path d="M8 76L198 22" stroke="#373857" stroke-opacity=".4" stroke-width="9"/>
+        <path d="M86 23l4 16m4-18 4 16m4-18 4 16m4-17 4 15m4-17 4 14" stroke="#72748e" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M88 23l4 15m4-17 4 15m4-17 4 15m4-17 4 15m4-16 4 14" stroke="#fff" stroke-opacity=".74" stroke-width="1.6"/>
+        <path class="engraving" d="M50 34H55L52.5 45H60L59 49H47Z"/>
+      </g>
+    </svg></button>
+  <button data-key="r" class="shoulder right" aria-label="R" title="R · E">
+    <svg viewBox="0 0 212 84" aria-hidden="true">
+      <defs>
+        <linearGradient id="capR" x1="0" y1=".14" x2=".08" y2=".86">
+          <stop stop-color="#ddddea"/><stop offset=".29" stop-color="#fff"/><stop offset=".66" stop-color="#b7b8cd"/><stop offset="1" stop-color="#81849f"/>
+        </linearGradient>
+      </defs>
+      <g class="rocker">
+        <path d="M5 77Q2 39 37 28Q95 9 174 3Q196 1 206 27L206 37 8 82Z" fill="url(#capR)" stroke="#5c5c74" stroke-width="2"/>
+        <path d="M10 61Q12 39 40 30Q105 11 175 6Q194 5 199 23" stroke="#fff" stroke-width="3" fill="none" opacity=".86"/>
+        <path d="M8 76L198 22" stroke="#373857" stroke-opacity=".4" stroke-width="9"/>
+        <path d="M86 23l4 16m4-18 4 16m4-18 4 16m4-17 4 15m4-17 4 14" stroke="#72748e" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M88 23l4 15m4-17 4 15m4-17 4 15m4-17 4 15m4-16 4 14" stroke="#fff" stroke-opacity=".74" stroke-width="1.6"/>
+        <path class="engraving" transform="translate(108 0) scale(-1 1)" fill-rule="evenodd"
+          d="M46 49 49 34H57Q63 34 61 40Q60 43 57 43L60 49H55L52.5 44H51.5L50.5 49ZM52.8 37.5 52.1 41H55Q57 41 57.3 39Q57.5 37.5 55.7 37.5Z"/>
+      </g>
+    </svg></button>
+  <svg class="case" viewBox="0 0 1000 554" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="shell" x2=".09" y2="1">
+        <stop style="stop-color:var(--hi)"/><stop offset=".045" style="stop-color:var(--top)"/>
+        <stop offset=".34" style="stop-color:var(--mid)"/><stop offset=".88" style="stop-color:var(--base)"/><stop offset="1" style="stop-color:var(--deep)"/>
+      </linearGradient>
+      <linearGradient id="rim" x2="0" y2="1">
+        <stop style="stop-color:var(--hi)"/><stop offset=".16" style="stop-color:var(--hi)"/>
+        <stop offset=".68" style="stop-color:var(--deep)"/><stop offset="1" style="stop-color:var(--edge)"/>
+      </linearGradient>
+      <linearGradient id="mould" x2="1" y2=".03">
+        <stop style="stop-color:var(--edge)" stop-opacity=".8"/><stop offset=".025" stop-color="white" stop-opacity=".17"/>
+        <stop offset=".08" stop-color="white" stop-opacity=".035"/><stop offset=".32" stop-color="white" stop-opacity=".09"/>
+        <stop offset=".68" stop-color="white" stop-opacity=".015"/><stop offset=".94" stop-color="white" stop-opacity=".01"/>
+        <stop offset=".98" style="stop-color:var(--deep)" stop-opacity=".2"/><stop offset="1" style="stop-color:var(--edge)" stop-opacity=".85"/>
+      </linearGradient>
+      <radialGradient id="light" cx=".4" cy=".28" r=".76"><stop stop-color="white" stop-opacity=".075"/><stop offset=".78" style="stop-color:var(--base)" stop-opacity=".02"/><stop offset=".94" style="stop-color:var(--deep)" stop-opacity=".24"/><stop offset="1" style="stop-color:var(--edge)" stop-opacity=".68"/></radialGradient>
+      <path id="shape" d="M268 4 H732 C761 4 790 30 849 42 L959 70 Q978 74 982 100 C995 175 1002 315 990 391 Q984 438 943 450 L853 475 C795 491 753 546 500 546 S205 491 147 475 L57 450 Q16 438 10 391 C-2 315 5 175 18 100 Q22 74 41 70 L151 42 C210 30 239 4 268 4Z"/>
+      <!-- All edge treatments use the same outline, including the side inserts. -->
+      <linearGradient id="insert" gradientUnits="userSpaceOnUse" x1="0" y1="75" x2="0" y2="430">
+        <stop stop-color="#9598b3" stop-opacity="0"/><stop offset=".055" stop-color="#b7bccf"/>
+        <stop offset=".21" stop-color="#f0f2fb"/><stop offset=".6" stop-color="#b8bfd3"/>
+        <stop offset=".91" stop-color="#767d99"/><stop offset="1" stop-color="#767d99" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="lip" x1=".22" y1="0" x2=".24" y2="1">
+        <stop stop-color="white" stop-opacity=".87"/><stop offset=".18" stop-color="white" stop-opacity=".46"/>
+        <stop offset=".7" stop-color="white" stop-opacity=".04"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="gripFade" gradientUnits="userSpaceOnUse" x1="0" y1="125" x2="0" y2="376">
+        <stop stop-color="white" stop-opacity="0"/><stop offset=".22" stop-color="white" stop-opacity=".24"/>
+        <stop offset=".78" stop-color="white" stop-opacity=".24"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="silicone" x1=".2" y1="0" x2=".65" y2="1">
+        <stop stop-color="#aebdca"/><stop offset=".43" stop-color="#8193a2"/><stop offset="1" stop-color="#51657a"/>
+      </linearGradient>
+      <g id="padContact">
+        <circle cy="-47" r="24" fill="#344155" stroke="#c8d1d8" stroke-width="2"/>
+        <circle cy="-47" r="20" fill="#97a3af"/>
+        <circle cy="-47" r="14" fill="#162838"/>
+        <circle cx="41" cy="-42" r="5" fill="#364859" stroke="#ccd4dd" stroke-width="1.7"/>
+        <path d="M20 -29 30 -19" fill="none" stroke="#b1c1c9" stroke-width="3"/>
+      </g>
+      <g id="faceContact">
+        <circle r="40" fill="#43576d" stroke="#bdcbd2" stroke-width="2"/>
+        <circle r="35" fill="#939fad"/><circle r="25" fill="#182335"/>
+      </g>
+      <filter id="diffusion" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="boardBlur" stdDeviation="0"/>
+      </filter>
+      <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="2" seed="19" stitchTiles="stitch"/>
+        <feColorMatrix type="matrix" values="2 0 0 0 -.5  2 0 0 0 -.5  2 0 0 0 -.5  0 0 0 0 1"/>
+      </filter>
+    </defs>
+    <use href="#shape" fill="none" stroke="url(#insert)" stroke-width="16"/>
+    <use href="#shape" fill="none" stroke="url(#insert)" stroke-width="11" opacity=".8"/>
+    <use href="#shape" y="12" fill="var(--edge)" stroke="var(--edge)" stroke-width="4"/>
+    <use href="#shape" y="9" fill="var(--deep)" stroke="var(--base)" stroke-width="3"/>
+    <use href="#shape" y="5" fill="var(--edge)" stroke="var(--edge)" stroke-width="3"/>
+    <use href="#shape" fill="url(#shell)" stroke="url(#rim)" stroke-width="5"/>
+    <clipPath id="grainMask"><use href="#shape"/></clipPath>
+    <g clip-path="url(#grainMask)">
+      <!-- The membranes sit between the PCB and the translucent shell.
+           Only the exposed button faces are outside the diffusion filter. -->
+      <g class="pcb" filter="url(#diffusion)">
+        <g id="wideBoard"></g>
+        <g id="membranes">
+          <g transform="translate(120.5 237.6)">
+            <circle r="80" fill="url(#silicone)" stroke="#1f3147" stroke-width="2"/>
+            <circle r="76" fill="none" stroke="#cfdae0" stroke-width="1.5" opacity=".65"/>
+            <use href="#padContact"/><use href="#padContact" transform="rotate(90)"/>
+            <use href="#padContact" transform="rotate(180)"/><use href="#padContact" transform="rotate(270)"/>
+          </g>
+          <g transform="translate(878.25 241) rotate(-24)">
+            <rect x="-94" y="-45" width="188" height="90" rx="45" fill="url(#silicone)" stroke="#223444" stroke-width="2"/>
+            <rect x="-91" y="-42" width="182" height="84" rx="42" fill="none" stroke="#cfdae0" opacity=".6"/>
+            <use href="#faceContact" x="-48.65"/><use href="#faceContact" x="48.65"/>
+            <path d="M-6-25H6M-6 25H6" stroke="#dfe2ed" stroke-width="2" opacity=".55"/>
+            <circle r="5" fill="#304655" stroke="#c9dadf" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+      <linearGradient id="resin" x1=".05" y1=".08" x2=".55" y2=".96">
+        <stop stop-color="#fff" stop-opacity=".21"/><stop offset=".1" stop-color="#f6fcff" stop-opacity=".04"/>
+        <stop offset=".29" stop-color="#fff" stop-opacity=".09"/><stop offset=".292" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".8" stop-color="var(--edge)" stop-opacity=".05"/><stop offset="1" stop-color="var(--edge)" stop-opacity=".32"/>
+      </linearGradient>
+      <use href="#shape" fill="url(#resin)" class="specular"/>
+      <use href="#shape" fill="var(--hi)" class="haze"/>
+      <use href="#shape" fill="none" stroke="var(--edge)" stroke-width="31" opacity=".17"/>
+      <use href="#shape" fill="none" stroke="white" stroke-width="26" opacity=".11"/>
+      <use href="#shape" fill="none" stroke="url(#rim)" stroke-width="11" opacity=".53"/>
+      <use href="#shape" fill="url(#light)"/><use href="#shape" fill="url(#mould)"/>
+      <use href="#shape" fill="none" stroke="var(--edge)" stroke-width="18" opacity=".11"/>
+      <use href="#shape" fill="none" stroke="url(#gripFade)" stroke-width="34" stroke-dasharray="1 5"/>
+      <use href="#shape" fill="none" stroke="url(#lip)" stroke-width="5" class="specular"/>
+      <rect width="100%" height="100%" filter="url(#grain)" class="grain"/>
+    </g>
+  </svg>
+  <div class="badge"><slot name="badge">Nintendo</slot></div>
+  <div class="power" id="battery" part="battery" role="img" aria-label="电量充足"><i></i>POWER</div>
+  <div class="bezel">
+    <div class="lcd" part="screen">
+      <slot name="screen"><canvas width="480" height="320" aria-label="掌机屏幕"></canvas><slot></slot></slot>
+      <div id="powerFX" aria-hidden="true" hidden><div class="cellIcon"></div></div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div class="model"><slot name="model">GAME BOY <b>ADVANCE</b></slot></div>
+  </div>
+  <div class="miniKeys">
+    <button data-key="start">START</button><button data-key="select">SELECT</button>
+    <button id="shrink">返回掌机</button>
+  </div>
+  <div id="pad" aria-label="方向键">
+    <svg class="pad-shell" viewBox="0 0 164 164" aria-hidden="true">
+      <defs>
+        <path id="capCross" d="M-19-70H19Q23-70 23-66V-26Q23-23 26-23H66Q70-23 70-19V19Q70 23 66 23H26Q23 23 23 26V66Q23 70 19 70H-19Q-23 70-23 66V26Q-23 23-26 23H-66Q-70 23-70 19V-19Q-70-23-66-23H-26Q-23-23-23-26V-66Q-23-70-19-70Z"/>
+        <linearGradient id="padWall" x2=".12" y2="1"><stop stop-color="#82869a"/><stop offset=".45" stop-color="#a0a3b8"/><stop offset="1" stop-color="#676c86"/></linearGradient>
+        <linearGradient id="padBevel" x2=".42" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#f7f8ff"/><stop offset=".62" stop-color="#adafc2"/><stop offset="1" stop-color="#9699af"/></linearGradient>
+        <linearGradient id="padPlastic" x2=".22" y2="1"><stop stop-color="#fafaff"/><stop offset=".52" stop-color="#e5e6f1"/><stop offset="1" stop-color="#c6c9da"/></linearGradient>
+        <radialGradient id="padCup" cx=".63" cy=".85" r=".89"><stop stop-color="#eeeeF8"/><stop offset=".72" stop-color="#d1d2e1"/><stop offset=".94" stop-color="#b7b8cb"/><stop offset="1" stop-color="#a8abbf"/></radialGradient>
+        <path id="directionMark" d="M-7 4L0-5 7 4Z"/>
+        <filter id="padBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.55"/></filter>
+      </defs>
+      <g transform="translate(82 85)">
+        <use href="#capCross" y="1" fill="#edf6ff" stroke="#f5fbff" stroke-width="4" opacity=".48"/>
+        <use href="#capCross" fill="#151d36" stroke="#293555" stroke-width="2.5"/>
+        <use href="#capCross" class="cast" fill="#060d22" opacity=".38" filter="url(#padBlur)"/>
+        <use href="#capCross" fill="url(#padWall)"/>
+        <use href="#capCross" class="wall wall1" fill="url(#padWall)"/>
+        <use href="#capCross" class="wall wall2" fill="url(#padWall)"/>
+        <use href="#capCross" class="wall wall3" fill="url(#padWall)"/>
+        <g class="keytop">
+          <use href="#capCross" fill="url(#padPlastic)" stroke="url(#padBevel)" stroke-width="2.2"/>
+          <circle cy=".8" r="16.5" fill="#fff" opacity=".85"/>
+          <circle r="16" fill="url(#padCup)"/>
+          <g class="marks">
+            <use href="#directionMark" class="north" y="-48"/>
+            <use href="#directionMark" class="east" transform="translate(48 0) rotate(90)"/>
+            <use href="#directionMark" class="south" transform="translate(0 48) rotate(180)"/>
+            <use href="#directionMark" class="west" transform="translate(-48 0) rotate(270)"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="cross">
+    <button aria-label="上" data-dir="up"></button><button aria-label="左" data-dir="left"></button>
+    <button aria-label="下" data-dir="down"></button><button aria-label="右" data-dir="right"></button>
+    </div>
+  </div>
+  <div class="ab">
+    <button data-key="b" title="B · X 或 Esc"><span>B</span></button>
+    <button data-key="a" title="A · Z 或 Enter"><span>A</span></button>
+  </div>
+  <div class="system">
+    <button data-key="start" id="btnStart" title="START · 空格"><span class="slot" aria-hidden="true"></span>START</button>
+    <button data-key="select" id="btnSelect" title="SELECT · I"><span class="slot" aria-hidden="true"></span>SELECT</button>
+  </div>
+  <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</main>
+<footer><slot name="hints"><span><kbd>↑ ↓ ← →</kbd>十字键</span><span><kbd>Z / X</kbd>A / B</span><span><kbd>空格 / I</kbd>START / SELECT</span><span><kbd>Q / E</kbd>L / R</span></slot></footer>
+<dialog id="styles" aria-labelledby="styleTitle">
+  <button class="close" id="styleClose" aria-label="关闭外观"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="styleTitle">掌机外观</h2>
+  <h3>机身颜色</h3><div class="swatches" id="finishes"></div>
+  <label class="glass">外壳透光度<input id="glass" type="range" min="0" max="100" step="1"><output for="glass" id="percent"></output></label>
+  <label class="glass">外壳磨砂度<input id="frost" type="range" min="0" max="100" step="1"><output for="frost" id="frostPercent"></output></label>
+  <div class="setting"><span>屏幕显示</span><div class="switches"><button data-display="lcd">复古 LCD</button><button data-display="hd">高清</button></div></div>
+  <label class="setting">动态特效 <input type="checkbox" id="motion"></label>
+  <label class="glass">按键音量<input id="volume" type="range" min="0" max="100"><output for="volume" id="vol"></output></label>
+  <slot name="settings"></slot>
+  <div class="dialogActions"><button id="reset">恢复默认</button><button id="done">完成</button></div>
+</dialog>
+<dialog id="guide">
+  <button id="close" aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2>掌机操作</h2>
+  <dl>
+    <dt>方向键 / WASD</dt><dd>十字键</dd>
+    <dt>Z / Enter</dt><dd>A 键</dd>
+    <dt>X / Esc</dt><dd>B 键</dd>
+    <dt>空格 / I</dt><dd>START / SELECT</dd>
+    <dt>Q / E</dt><dd>L / R 肩键</dd>
+    <dt>V / M</dt><dd>外观 / 按键音</dd>
+    <dt>G / F</dt><dd>屏幕缩放 / 全屏</dd>
+  </dl>
+  <slot name="help"><p>十字键支持滑动换向。触屏上可以同时按住方向键和动作键。</p></slot>
+</dialog>
+</div>

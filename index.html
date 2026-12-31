@@ -1,13 +1,31 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GBA Web Mask</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pocket Arcade · 掌机体验</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body{margin:0;background:#eeeef7}
+    canvas{cursor:pointer}
+    .hints{display:flex;gap:clamp(12px,3vw,46px);align-items:center}
+    .hints span{white-space:nowrap;display:flex;gap:6px;align-items:center}
+    kbd{font:600 14px system-ui;color:#51498a;padding:4px 9px;background:#ffffffc9;border:1px solid #cbc8df;border-radius:7px;box-shadow:0 2px #c8c4de}
+    @media(max-width:500px){.hints span:last-child{display:none}}
+  </style>
+</head>
+<body>
+  <gba-mask page storage-key="gba-web-mask.demo.v2">
+    <canvas width="480" height="320" slot="screen" aria-label="按 START 或点击屏幕测试按键"></canvas>
+    <div class="hints" slot="hints">
+      <span><kbd>Q</kbd><kbd>E</kbd>切换场景</span>
+      <span><kbd>空格</kbd>按键测试</span>
+      <span><kbd>I</kbd>模拟电量</span>
+    </div>
+    <p slot="help">演示页中，用 L / R 切换场景，SELECT 循环模拟剩余电量。按 START 或点击屏幕进入按键测试，点击屏幕返回。</p>
+  </gba-mask>
+  <script src="gba-mask.js"></script>
+  <script src="demo/scenes.js"></script>
+  <script src="demo/demo.js"></script>
+</body>
 </html>
-

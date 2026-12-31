@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>GBA browser checks</title>
+<style>
+  body{font:15px system-ui}iframe{vertical-align:top;border:1px solid #ccc}
+  #bench{position:fixed;left:-800px;width:640px}
+</style>
+<h2>GBA Web Mask</h2>
+<pre id="result">Running</pre>
+<div id="bench">
+  <gba-mask bare>
+    <span slot="hints">Whitespace must not hide the default canvas</span>
+  </gba-mask>
+  <gba-mask bare><div slot="screen">Custom</div></gba-mask>
+</div>
+<iframe title="窄屏预览" width="360" height="640" src="../index.html"></iframe>
+<iframe title="横屏预览" width="740" height="360" src="../index.html"></iframe>
+<iframe title="桌面预览" width="1280" height="720" src="../index.html"></iframe>
+<script src="../gba-mask.js"></script>
+<script>
+(async()=>{
+  let n=0;
+  function check(ok,message){if(!ok)throw Error(message);n++;}
+  const [a,b]=document.querySelectorAll('gba-mask');
+  const root=a.shadowRoot;
+  check(a.screen instanceof HTMLCanvasElement && a.screen.clientWidth>0,'default screen');
+  check(b.screen===b.firstElementChild,'screen slot');
+  const child=document.createElement('div');
+  a.append(child);
+  await Promise.resolve();
+  check(a.screen===child && child.clientWidth>0 && !root.querySelector('.lcd canvas').clientWidth,'unnamed slot');
+  child.remove();
+  await Promise.resolve();
+  check(a.screen.clientWidth>0 && a.screen instanceof HTMLCanvasElement,'restore default canvas');
+  child.slot='screen';a.append(child);
+  check(a.screen===child && child.clientWidth>0,'replace with named screen');child.remove();
+  a.configure({skin:'ice',muted:true,frost:123,glass:40});
+  b.configure({muted:true});
+  check(a.settings.frost===100 && b.settings.skin==='purple','independent finishes');
+  const events=[];
+  a.addEventListener('gba-input',e=>events.push(e.detail));
+  const fire=(code,type='keydown')=>window.dispatchEvent(new KeyboardEvent(type,{code,cancelable:true}));
+  for(const [code,key] of Object.entries({ArrowUp:'up',ArrowDown:'down',ArrowRight:'right',ArrowLeft:'left',
+    KeyZ:'a',KeyX:'b',Space:'start',KeyI:'select',KeyQ:'l',KeyE:'r'})){
+    fire(code);
+    check(a.isDown(key)&&!b.pressed.length,key+' owner');
+    fire(code,'keyup');
+    check(!a.pressed.length,key+' release');
+  }
+  events.length=0;
+  a.setInput('pad:0','a');a.setInput('pad:1','a');a.setInput('pad:1',null);
+  check(a.isDown('a')&&events.length===1,'same action held twice');
+  a.setInput('pad:0',null);
+  check(!a.isDown('a')&&events.length===2,'last release');
+  a.indicate('right');
+  check(!a.pressed.length && root.getElementById('pad').dataset.tilt==='right','visual only');
+  let pauses=0,resumes=0;
+  a.addEventListener('gba-pause',()=>pauses++);
+  a.addEventListener('gba-resume',()=>resumes++);
+  a.setInput('pad:0','a');a.openSettings();
+  check(!a.pressed.length&&a.suspended,'modal releases held keys');
+  a.setPower('off');
+  root.getElementById('done').click();
+  await new Promise(resolve=>setTimeout(resolve,100));
+  check(a.suspended&&pauses===1&&resumes===0,'nested pause');
+  a.setPower('on');
+  check(!a.suspended && resumes===1,'last pause released');
+  a.setBattery(0);a.setZoom(true);
+  check(a.battery===0 && a.zoomed && !a.suspended,'battery and zoom');
+  a.setZoom(false);
+  fire('KeyZ');
+  window.dispatchEvent(new Event('blur'));
+  check(!a.pressed.length&&a.suspended,'blur');
+  window.dispatchEvent(new Event('focus'));
+  b.dispatchEvent(new Event('focusin'));
+  fire('ArrowUp');
+  check(!a.pressed.length && b.isDown('up'),'switch focus');
+  b.remove();fire('KeyZ');
+  check(!b.pressed.length && a.isDown('a'),'disconnect');
+  a.remove();
+  await Promise.all([...document.querySelectorAll('iframe')].map(async frame=>{
+    if(frame.contentDocument.readyState!=='complete')await new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+    const doc=frame.contentDocument;
+    const shell=doc.querySelector('gba-mask');
+    const r=shell.shadowRoot.querySelector('.console').getBoundingClientRect();
+    check(r.width>r.height*1.7&&r.left>=0&&r.right<=frame.clientWidth,'landscape shell '+frame.width);
+    check(r.top>=0&&r.bottom<=frame.clientHeight,'fits vertically '+frame.width);
+    check(shell.screen.clientWidth>0&&doc.documentElement.scrollWidth<=frame.clientWidth,'no overflow '+frame.width);
+    shell.setZoom(true);
+    check(doc.documentElement.scrollHeight<=frame.clientHeight && shell.screen.clientWidth>0,'zoom height '+frame.width);
+    shell.setZoom(false);
+  }));
+  result.textContent='PASS · '+n+' checks';
+})().catch(e=>result.textContent='FAIL '+e.stack);
+</script>

@@ -1,6 +1,5 @@
 {
-  "name": "Game Boy Advance Web Mask",
-  "description": "A highly realistic, responsive CSS/HTML GBA mask for web-based retro games.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "GBA Web Mask",
+  "description": "独立的横版掌机外壳，支持插入游戏画面、触控和键盘操作。",
+  "requestFramePermissions": []
 }

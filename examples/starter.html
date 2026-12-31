@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>新游戏 · 掌机模板</title>
+  <style>body{margin:0}</style>
+</head>
+<body>
+  <gba-mask page swipe storage-key="my-game.shell">
+    <span slot="hints">方向键移动　·　A 换色　·　B 归位　·　START 暂停</span>
+  </gba-mask>
+  <script src="../gba-mask.js"></script>
+  <script>
+    const device = document.querySelector('gba-mask');
+    const ctx = device.screen.getContext('2d'); // 默认画布 480 × 320
+    const colors = ['#99ffcf','#ffd857','#ff719d'];
+    let x = 228, y = 148, color = 0, paused = false, frame;
+    function render(){
+      ctx.fillStyle = '#15142f';
+      ctx.fillRect(0,0,480,320);
+      ctx.fillStyle = '#373455';
+      for(let i=0;i<480;i+=24) for(let j=0;j<320;j+=24) ctx.fillRect(i,j,2,2);
+      ctx.fillStyle = colors[color];
+      ctx.fillRect(x,y,24,24);
+      ctx.fillStyle = '#15142f';
+      ctx.fillRect(x+5,y+7,4,6);
+      ctx.fillRect(x+15,y+7,4,6);
+      if(paused){
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 20px monospace';
+        ctx.fillText('PAUSE',210,60);
+      }
+    }
+    function tick(){
+      clearTimeout(frame);
+      if(device.suspended || paused) return;
+      const down = key => Number(device.isDown(key));
+      x = Math.max(0,Math.min(456,x+8*(down('right')-down('left'))));
+      y = Math.max(0,Math.min(296,y+8*(down('down')-down('up'))));
+      render();
+      if(device.pressed.length) frame = setTimeout(tick,55);
+    }
+    device.addEventListener('gba-input',({detail:{key,down}})=>{
+      if(!down) return;
+      if(key==='start') paused = !paused;
+      if(!paused && key==='a') color = (color+1)%colors.length;
+      if(!paused && key==='b'){ x = 228; y = 148; }
+      if(paused) render(); else tick();
+    });
+    device.addEventListener('gba-pause',()=>clearTimeout(frame));
+    device.addEventListener('gba-resume',tick);
+    render();
+  </script>
+</body>
+</html>

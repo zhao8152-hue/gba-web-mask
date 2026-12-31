@@ -21,6 +21,25 @@
 (async()=>{
   let n=0;
   function check(ok,message){if(!ok)throw Error(message);n++;}
+  function checkSystemPrint(shell,width){
+    const root=shell.shadowRoot;
+    const labels=[...root.querySelectorAll('.case .system-print text')];
+    const bounds=()=>labels.map(el=>JSON.stringify(el.getBoundingClientRect()));
+    const start=bounds();
+    check(labels.map(el=>el.textContent).join(' ')==='START SELECT','case printing '+width);
+    for(const key of ['start','select']){
+      const button=root.querySelector('.system [data-key="'+key+'"]');
+      const socket=button.querySelector('.slot');
+      const offset=()=>new DOMMatrix(getComputedStyle(socket,'::before').transform).m42;
+      const rest=offset();
+      check(button.getAttribute('aria-label')===key.toUpperCase()&&!button.textContent.trim(),'independent label '+key);
+      shell.setInput('test',key);
+      check(offset()>rest,'plunger moves '+key+' '+width);
+      check(bounds().every((b,i)=>b===start[i]),'fixed print on press '+key+' '+width);
+      shell.setInput('test',null);
+      check(offset()===rest && bounds().every((b,i)=>b===start[i]),'fixed print on release '+key+' '+width);
+    }
+  }
   const [a,b]=document.querySelectorAll('gba-mask');
   const root=a.shadowRoot;
   check(a.screen instanceof HTMLCanvasElement && a.screen.clientWidth>0,'default screen');
@@ -86,6 +105,11 @@
     check(r.width>r.height*1.7&&r.left>=0&&r.right<=frame.clientWidth,'landscape shell '+frame.width);
     check(r.top>=0&&r.bottom<=frame.clientHeight,'fits vertically '+frame.width);
     check(shell.screen.clientWidth>0&&doc.documentElement.scrollWidth<=frame.clientWidth,'no overflow '+frame.width);
+    const settings=shell.settings;
+    shell.removeAttribute('storage-key');
+    shell.configure({motion:false,muted:true});
+    checkSystemPrint(shell,frame.width);
+    shell.configure(settings);
     shell.setZoom(true);
     check(doc.documentElement.scrollHeight<=frame.clientHeight && shell.screen.clientWidth>0,'zoom height '+frame.width);
     shell.setZoom(false);

@@ -27,7 +27,7 @@ main{display:grid;place-items:center;padding:30px 0}
 .case .specular{opacity:var(--gloss,1)}
 .case .haze{opacity:var(--haze,0)}
 .case .grain{opacity:var(--grain,0)}
-.console.lit .power,.console.lit .system button{color:#fff;text-shadow:0 1px 2px #13152d,0 0 3px #141932}
+.console.lit .power{color:#fff;text-shadow:0 1px 2px #13152d,0 0 3px #141932}
 .console.lit .badge{color:#0e1d3699;border-color:#16234488;text-shadow:0 .11cqi #ffffff69}
 .case{overflow:visible;position:absolute;width:100%;height:100%;pointer-events:none;z-index:-1;filter:drop-shadow(.35cqi 1.55cqi 1.05cqi #25165b4a)}
 .shoulder{position:absolute;top:-.9%;width:21.2%;height:15.16%;z-index:-2;overflow:visible;filter:drop-shadow(0 .35cqi .22cqi #20183e60);transition:filter 95ms ease-out}
@@ -106,10 +106,14 @@ main{display:grid;place-items:center;padding:30px 0}
   box-shadow:inset .08cqi .14cqi .15cqi #fff,inset -.1cqi -.16cqi .21cqi #a9adbf,0 .32cqi .03cqi #888da5,.05cqi .51cqi .23cqi #0a103b47;
   transition:transform 88ms ease-out,box-shadow 88ms ease-out,filter 88ms ease-out}
 .ab button:is(:active,.pressed) span{transform:translateY(0);transition-duration:44ms;filter:brightness(.94);box-shadow:inset .06cqi .16cqi .25cqi #65698690,inset -.08cqi -.07cqi .18cqi #fff7}
-.system{position:absolute;left:5.3%;top:67%;width:15.7%;display:flex;gap:.7cqi;rotate:-12deg}
-.system button{flex:1;color:var(--print);font:bold 1.08cqi Arial;letter-spacing:.055em;padding:.7cqi 0;text-shadow:0 .07cqi #16112675}
+.system-print{fill:var(--print);font:bold 11px Arial,sans-serif;letter-spacing:.65px;text-anchor:middle;text-shadow:0 .7px #16112675}
+.console.lit .system-print{fill:#fff;text-shadow:0 1px 1.5px #13152d,0 0 2px #141932}
+/* The switch row pivots through the PCB pads at (92,397) and (171,380).
+   Keep the whole original tap area, including the printed label below. */
+.system{position:absolute;left:5.3%;top:67%;width:15.7%;height:5.6cqi;display:flex;gap:.7cqi;rotate:-12deg;transform-origin:50% 1.73cqi}
+.system button{position:relative;flex:1;appearance:none}
 /* The molded lip stays on the shell. Only the rubber plunger moves. */
-.system .slot{display:block;position:relative;pointer-events:none;width:70%;height:2.08cqi;margin:.02cqi auto .84cqi;border-radius:1.1cqi;
+.system .slot{position:absolute;pointer-events:none;left:15%;top:.69cqi;width:70%;height:2.08cqi;border-radius:1.1cqi;
   background:linear-gradient(180deg,#111729,color-mix(in srgb,var(--edge) 64%,#42485d));
   box-shadow:0 -.08cqi .06cqi #0d163b66,0 .11cqi .06cqi #fff9,0 0 0 .13cqi #d9e6ff24}
 .system .slot:before{content:"";position:absolute;inset:.16cqi .18cqi;border-radius:inherit;

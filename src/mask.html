@@ -144,6 +144,11 @@
       <use href="#shape" fill="none" stroke="url(#lip)" stroke-width="5" class="specular"/>
       <rect width="100%" height="100%" filter="url(#grain)" class="grain"/>
     </g>
+    <!-- Printed on the case, aligned with the two fixed switch centers. -->
+    <g class="system-print" transform="translate(131.5 388.5) rotate(-12)">
+      <text x="-41" y="30">START</text>
+      <text x="41" y="30">SELECT</text>
+    </g>
   </svg>
   <div class="badge"><slot name="badge">Nintendo</slot></div>
   <div class="power" id="battery" part="battery" role="img" aria-label="电量充足"><i></i>POWER</div>
@@ -201,8 +206,8 @@
     <button data-key="a" title="A · Z 或 Enter"><span>A</span></button>
   </div>
   <div class="system">
-    <button data-key="start" id="btnStart" title="START · 空格"><span class="slot" aria-hidden="true"></span>START</button>
-    <button data-key="select" id="btnSelect" title="SELECT · I"><span class="slot" aria-hidden="true"></span>SELECT</button>
+    <button data-key="start" id="btnStart" aria-label="START" title="START · 空格"><span class="slot" aria-hidden="true"></span></button>
+    <button data-key="select" id="btnSelect" aria-label="SELECT" title="SELECT · I"><span class="slot" aria-hidden="true"></span></button>
   </div>
   <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
